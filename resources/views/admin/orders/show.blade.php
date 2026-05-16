@@ -103,6 +103,13 @@
                             <option value="cancelled" {{ $order->status == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
                         </select>
                     </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-bold">Payment Status</label>
+                        <select name="payment_status" class="form-select bg-light rounded-pill border-0 shadow-sm py-2">
+                            <option value="unpaid" {{ $order->payment_status == 'unpaid' ? 'selected' : '' }}>Unpaid</option>
+                            <option value="paid" {{ $order->payment_status == 'paid' ? 'selected' : '' }}>Paid</option>
+                        </select>
+                    </div>
                     <button type="submit" class="btn btn-primary w-100 rounded-pill">Update Status</button>
                 </form>
             </div>

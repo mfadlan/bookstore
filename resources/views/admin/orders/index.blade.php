@@ -44,6 +44,7 @@
                             <form action="{{ route('admin.orders.status', $order->id) }}" method="POST" class="d-inline">
                                 @csrf
                                 @method('PATCH')
+                                <input type="hidden" name="payment_status" value="{{ $order->payment_status ?? 'unpaid' }}">
                                 <select name="status" class="form-select form-select-sm rounded-pill d-inline w-auto bg-light border-0" onchange="this.form.submit()">
                                     <option value="pending" {{ $order->status == 'pending' ? 'selected' : '' }}>Pending</option>
                                     <option value="processing" {{ $order->status == 'processing' ? 'selected' : '' }}>Processing</option>
